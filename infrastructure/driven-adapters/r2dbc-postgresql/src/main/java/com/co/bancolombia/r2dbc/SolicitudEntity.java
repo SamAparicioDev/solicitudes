@@ -24,9 +24,11 @@ public class SolicitudEntity {
     private Long id;
     private Long documento;
     private Double monto;
+    @Builder.Default
     private Estado estado = Estado.PENDIENTE_DE_REVISION;
     private Plazo plazo;
     private TipoPrestamo tipoPrestamo;
+    @Builder.Default
     private LocalDateTime fechaCreacion = LocalDateTime.now();
 
 

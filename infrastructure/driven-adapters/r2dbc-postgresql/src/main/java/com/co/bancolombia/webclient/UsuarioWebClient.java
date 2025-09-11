@@ -2,7 +2,6 @@ package com.co.bancolombia.webclient;
 
 import com.co.bancolombia.model.usuario.Usuario;
 import org.springframework.http.HttpHeaders;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.stereotype.Repository;
@@ -17,7 +16,7 @@ public class UsuarioWebClient implements UsuarioGateway {
 
     public UsuarioWebClient(WebClient.Builder webClientBuilder) {
         this.webClient = webClientBuilder
-                .baseUrl("http://localhost:8081")
+                .baseUrl("http://authentication-service:8081")
                 .filter((request, next) ->
                         ReactiveSecurityContextHolder.getContext()
                                 .map(SecurityContext::getAuthentication)

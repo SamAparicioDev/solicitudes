@@ -16,7 +16,7 @@ public class SecurityConfig {
         return http
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(authz -> authz
-
+                        .pathMatchers("swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**", "/api/login").permitAll()
                         .pathMatchers(HttpMethod.POST, "/api/solicitudes").hasRole("Usuario")
                         .anyExchange().authenticated()
                 )
